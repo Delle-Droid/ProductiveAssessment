@@ -1,0 +1,92 @@
+<template>
+    <lightning-card title="Subscribers" icon-name="standard:people">
+        <div class="slds-var-p-around_medium">
+            
+            <div class="slds-grid slds-gutters slds-var-m-bottom_medium">
+                <div class="slds-col slds-size_3-of-12">
+                    <lightning-input
+                        type="search"
+                        label="Search"
+                        variant="label-hidden"
+                        placeholder="Enter text to search"
+                        value={searchTerm}
+                        onchange={handleSearchChange}>
+                    </lightning-input>
+                </div>
+                <div class="slds-col slds-size_2-of-12 slds-grid slds-align-middle">
+                    <lightning-input
+                        type="checkbox"
+                        label="Include Disconnected"
+                        checked={includeDisconnected}
+                        onchange={handleDisconnectedChange}>
+                    </lightning-input>
+                </div>
+                <div class="slds-col slds-size_2-of-12">
+                    <lightning-button
+                        variant="brand"
+                        label="Search Records"
+                        onclick={handleSearch}>
+                    </lightning-button>
+                </div>
+            </div>
+
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </template>
+
+            <template if:false={isLoading}>
+                <template if:true={hasRecords}>
+                    <lightning-datatable
+                        key-field="Id"
+                        data={subscribers}
+                        columns={columns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+
+                    <div class="slds-grid slds-grid_align-spread slds-var-m-top_medium">
+                        <div class="slds-col">
+                            <lightning-button
+                                label="First Page"
+                                onclick={handleFirstPage}
+                                disabled={isFirstPage}>
+                            </lightning-button>
+                            <lightning-button
+                                label="Previous"
+                                icon-name="utility:chevronleft"
+                                onclick={handlePreviousPage}
+                                disabled={isFirstPage}
+                                class="slds-var-m-left_x-small">
+                            </lightning-button>
+                        </div>
+                        <div class="slds-col slds-text-align_center slds-align-middle">
+                            <span class="slds-text-body_regular">
+                                Record {startRecord} to Record {endRecord} of {totalRecords} Records. Page {currentPage} of {totalPages}.
+                            </span>
+                        </div>
+                        <div class="slds-col slds-text-align_right">
+                            <lightning-button
+                                label="Next"
+                                icon-name="utility:chevronright"
+                                icon-position="right"
+                                onclick={handleNextPage}
+                                disabled={isLastPage}>
+                            </lightning-button>
+                            <lightning-button
+                                label="Last Page"
+                                onclick={handleLastPage}
+                                disabled={isLastPage}
+                                class="slds-var-m-left_x-small">
+                            </lightning-button>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:false={hasRecords}>
+                    <div class="slds-text-align_center slds-var-p-around_medium">
+                        <p>No subscribers returned.</p>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>
